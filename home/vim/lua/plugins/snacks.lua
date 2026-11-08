@@ -4,7 +4,6 @@ local indentChar = "┊"
 local M = {
   "folke/snacks.nvim",
   priority = 1000,
-  enabled = true,
   lazy = false,
   opts = {
     animate      = {
@@ -114,7 +113,6 @@ local M = {
     { "<leader>gf", function() Snacks.lazygit.log_file() end,   desc = "Lazygit Current File History" },
     { "<leader>gl", function() Snacks.lazygit.log() end,        desc = "Lazygit Log (cwd)" },
     { "<leader>cR", function() Snacks.rename.rename_file() end, desc = "Rename File" },
-    { "<c-_>",      function() Snacks.terminal() end,           desc = "which_key_ignore" },
 
     { "yoz",        function() Snacks.zen() end,                desc = "Toggle Zen Mode" },
     { "yoZ",        function() Snacks.zen.zoom() end,           desc = "Toggle Zoom" },
@@ -138,11 +136,13 @@ local M = {
     -- { "<leader>sq",     function() Snacks.picker.qflist() end,                                                 desc = "Quickfix List" },
     -- { "<leader>uC",     function() Snacks.picker.colorschemes() end,                                           desc = "Colorschemes" },
 
+    -- terminals are keyed by cmd/cwd/env/count, so the right-hand one gets its own
+    -- count range; otherwise both keys toggle the same terminal in one position
     {
       "<D-d>",
       function()
         Snacks.terminal(nil, {
-          win = { style = { position = "right", height = 0.5, width = 0.5 } }
+          win = { position = "bottom", height = 0.5 },
         })
       end,
       desc = "Terminal bottom"
@@ -152,7 +152,8 @@ local M = {
       "<D-D>",
       function()
         Snacks.terminal(nil, {
-          win = { style = { position = "right", height = 0.5, width = 0.5 } }
+          count = 100 + vim.v.count1,
+          win = { position = "right", width = 0.5 },
         })
       end,
       desc = "Terminal right"
@@ -204,8 +205,6 @@ local M = {
   },
 
   init = function()
-    Snacks = _G.Snacks
-
     vim.api.nvim_create_autocmd("User", {
       pattern = "VeryLazy",
       callback = function()

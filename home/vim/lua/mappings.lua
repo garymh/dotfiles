@@ -127,8 +127,8 @@ nmap(
   {},
   "pre-fill find and replace with word"
 )
-s_vmap("?!", [["gy:lua Google(api.nvim_eval("@g"), true)<cr>gv]])
-s_vmap("??", [["gy:lua Google(api.nvim_eval("@g"), false)<cr>gv]])
+s_vmap("?!", [["gy<CMD>lua Google(vim.fn.getreg("g"), true)<CR>gv]], {}, "Feelin' lucky search selection")
+s_vmap("??", [["gy<CMD>lua Google(vim.fn.getreg("g"), false)<CR>gv]], {}, "Google search selection")
 s_vmap("<localleader><space>", [[:g/^$/d<CR>]], {}, "clear double blank lines", "clearing double blank lines")
 
 -- files -----------------------------------------------------------------------

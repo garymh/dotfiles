@@ -57,16 +57,6 @@ function M.config()
   }
 
   require("debugprint").setup(opts)
-
-  s_nmap(
-    "<localleader>pc",
-    "<CMD>g/binding.irb/norm gcc<CR>",
-    {},
-    "Toggle commenting in all prys",
-    "Toggling commenting in all prys"
-  )
-  s_nmap("<localleader>pd", "<CMD>g/binding.irb/d<CR>", {}, "Delete all prys", "Deleting all prys")
-  s_nmap("<localleader>pp", "Obinding.irb<ESC>j0", {}, "Add a irb", "Adding a irb")
 end
 
 return M

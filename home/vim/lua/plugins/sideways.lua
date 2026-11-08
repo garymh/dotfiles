@@ -6,7 +6,6 @@ local M = {
     { "<localleader>sI", "<Plug>SidewaysArgumentInsertFirst",  desc = "insert arg first" },
     { "<localleader>sA", "<Plug>SidewaysArgumentAppendLast",   desc = "insert arg last" },
   },
-  enabled = true
 }
 
 function M.config()

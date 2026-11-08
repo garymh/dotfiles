@@ -5,8 +5,6 @@ HighlightDuration = 300
 return {
   -- ./blink-cmp.lua
 
-  -- ./bufferline.lua
-
   -- ./colors.lua
 
   -- ./conform.lua
@@ -23,13 +21,13 @@ return {
 
   -- ./gui.lua
 
+  -- ./heirline.lua
+
   -- ./markdown.lua
 
   -- ./mason_lsp.lua
 
   -- ./mini.lua
-
-  -- ./neotest.lua
 
   -- ./other.lua
 
@@ -44,6 +42,8 @@ return {
   -- ./switch.lua
 
   -- ./treesitter-like.lua
+
+  -- ./vim-test.lua
 
   -- ./whichkey.lua
 
@@ -81,7 +81,6 @@ return {
       { "<space><space>", "<CMD>BufferHistory reopen<CR>", desc = "undo close last buffer" },
     },
     cmd    = { "BufferHistory" },
-    opts   = {},
     config = function()
       require("buffer-reopen").setup()
 
@@ -137,7 +136,6 @@ return {
       -- { "sxc", function() require("substitute.exchange").cancel() end,   desc = "substitute cancel",   noremap = true, mode = "n", },
       -- { "X",   function() require("substitute.exchange").visual() end,   desc = "substitute visual",   noremap = true, mode = "x", },
     },
-    opts = {},
     config = function()
       require("substitute").setup({
         on_substitute = require("yanky.integration").substitute(),
@@ -216,7 +214,19 @@ return {
 
   {
     "gbprod/yanky.nvim",
-    enabled = true,
+    -- keys cover yanks/puts made before VeryLazy, so they still reach the ring
+    event = "VeryLazy",
+    cmd = { "YankyRingHistory", "YankyClearHistory" },
+    keys = {
+      { "y",  "<Plug>(YankyYank)",            mode = { "n", "x" }, desc = "Yank" },
+      { "p",  "<Plug>(YankyPutAfter)",        desc = "Put after" },
+      { "P",  "<Plug>(YankyPutBefore)",       desc = "Put before" },
+      { "]y", "<Plug>(YankyCycleForward)",    desc = "Next paste" },
+      { "[y", "<Plug>(YankyCycleBackward)",   desc = "Last paste" },
+      { "=p", "<Plug>(YankyPutAfterFilter)",  desc = "paste with autoindent below" },
+      { "=P", "<Plug>(YankyPutBeforeFilter)", desc = "paste with autoindent above" },
+      { "P",  function() require("yanky.textobj").last_put() end, mode = "o", desc = "last put" },
+    },
     dependencies = { "kkharji/sqlite.lua" },
     config = function()
       require("yanky").setup({
@@ -235,21 +245,6 @@ return {
           timer   = HighlightDuration,
         },
       })
-      s_nmap("p", "<Plug>(YankyPutAfter)")
-      s_nmap("P", "<Plug>(YankyPutBefore)")
-
-      s_nmap("]y", "<Plug>(YankyCycleForward)", "Next paste")
-      s_nmap("[y", "<Plug>(YankyCycleBackward)", "Last paste")
-
-      vim.keymap.set({ "n", "x" }, "y", "<Plug>(YankyYank)")
-
-      vim.keymap.set({ "o" }, "P", function()
-        require("yanky.textobj").last_put()
-      end, { desc = "last put" })
-
-      s_nmap("=p", "<Plug>(YankyPutAfterFilter)", "paste with autoindent below")
-      s_nmap("=P", "<Plug>(YankyPutBeforeFilter)", "paste with autoindent above")
-
       -- { "y", "<Plug>(YankyYank)", mode = { "n", "x" }, desc = "Yank Text" },
       -- { "p", "<Plug>(YankyPutAfter)", mode = { "n", "x" }, desc = "Put Text After Cursor" },
       -- { "P", "<Plug>(YankyPutBefore)", mode = { "n", "x" }, desc = "Put Text Before Cursor" },
@@ -267,8 +262,6 @@ return {
       -- { "<P", "<Plug>(YankyPutIndentBeforeShiftLeft)", desc = "Put Before and Indent Left" },
       -- { "=p", "<Plug>(YankyPutAfterFilter)", desc = "Put After Applying a Filter" },
       -- { "=P", "<Plug>(YankyPutBeforeFilter)", desc = "Put Before Applying a Filter" },
-
-      vim.cmd([[hi YankyYanked guifg=#FFFFFF guibg=#FF9509]])
     end,
   },
 

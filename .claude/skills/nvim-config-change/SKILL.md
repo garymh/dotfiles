@@ -11,7 +11,7 @@ The config is live: `install.conf.yaml` links `~/.config/nvim/init.lua` and ever
 
 - `home/vim/init.lua` — entry point: bootstraps lazy.nvim, version guards, disables built-ins for perf. `min_init.lua` is a minimal bootstrap; leave it alone unless asked.
 - `home/vim/lua/plugins/<feature>.lua` — one lazy.nvim spec per feature file. Specs use `keys` / `event` / `cmd` for lazy-loading and the `M.config` pattern for setup functions; spec tables are column-aligned. Add a new file rather than growing `misc.lua`, unless the plugin is genuinely miscellaneous.
-- `home/vim/lsp/<server>.lua` — LSP server configs (`harper_ls`, `jsonls`, `lua_ls`, `ruby_lsp`, `yamlls`).
+- `home/vim/after/lsp/<server>.lua` — LSP server configs (`harper_ls`, `jsonls`, `lua_ls`, `ruby_lsp`, `yamlls`). Keep them under `after/`: nvim-lspconfig's `lsp/<server>.lua` comes later on the runtimepath and overrides any key a top-level `lsp/` file also sets.
 - `home/vim/lua/` — `mappings.lua` (grouped in themed sections), `commands.lua`, `autocommands.lua`, `utility.lua`, operators, folders, `neovide.lua`.
 - `home/vim/after/`, `ftplugin/`, `ftdetect/`, `snippets/`, `spell/` — filetype-specific behaviour.
 - LSP/language globals (`vim`, mapping helpers, `User`, `icons`, …) are declared in the repo-root `.luarc.json` — add new globals there, not inline in Lua.

@@ -47,5 +47,5 @@ end
 s_nmap("??", "<ESC><CMD>set operatorfunc=v:lua.op_google<CR>g@", {}, "Google search [motion]")
 s_nmap("?!", "<ESC><CMD>set operatorfunc=v:lua.op_google_lucky<CR>g@", {}, "Feelin' lucky search [motion]")
 
-s_nmap("<leader>y", [[+y]], {}, "copy to system clipboard")
+s_nmap("<leader>y", [["+y]], {}, "copy to system clipboard")
 

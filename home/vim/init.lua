@@ -54,30 +54,16 @@ require("lazy").setup("plugins", {
   change_detection = { enabled = true, notify = false },
   performance = {
     rtp = {
+      -- names of $VIMRUNTIME/plugin/* files (nvim 0.13)
       disabled_plugins = {
-        "2html_plugin",
-        "getscript",
-        "getscriptPlugin",
         "gzip",
-        "loaded_remote_plugins",
-        "loaded_tutor_mode_plugin",
-        "logipat",
         "matchit",
         "matchparen",
-        "netrw",
-        "netrwFileHandlers",
         "netrwPlugin",
-        "netrwSettings",
-        "rrhelper",
-        "spellfile_plugin",
-        "tar",
+        "rplugin",
         "tarPlugin",
-        "tohtml",
         "tutor",
-        "vimball",
-        "vimballPlugin",
         "zip",
-        "zipPlugin",
       },
     },
   },
@@ -169,7 +155,7 @@ for _, mod in ipairs({
   require(mod)
 end
 
-vim.g.loaded_python_provider = 0
+vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider   = 0
 vim.g.loaded_perl_provider   = 0
 

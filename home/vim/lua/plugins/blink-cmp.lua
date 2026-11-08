@@ -1,8 +1,44 @@
-Snacks = _G.Snacks
+-- item -> { keyword, matched }; weak keys so finished completion lists can be collected
+local typo_free = setmetatable({}, { __mode = "k" })
+
+--- true when every char of `needle` appears in order in `haystack` (fuzzy match without typos)
+local function is_subsequence(needle, haystack)
+  local pos = 1
+  for i = 1, #needle do
+    pos = haystack:find(needle:sub(i, i), pos, true)
+    if not pos then return false end
+    pos = pos + 1
+  end
+  return true
+end
+
+--- A snippet that matches the typed keyword without relying on blink's typo
+--- tolerance (max_typos lets "cask" match a "case" snippet).
+local function is_clean_snippet(item, keyword)
+  if item.kind ~= vim.lsp.protocol.CompletionItemKind.Snippet then return false end
+  local cached = typo_free[item]
+  if not cached or cached[1] ~= keyword then
+    cached = { keyword, is_subsequence(keyword:lower(), (item.filterText or item.label):lower()) }
+    typo_free[item] = cached
+  end
+  return cached[2]
+end
+
+--- Sort: typo-free snippets above everything except exact matches
+local function snippets_first(a, b)
+  local ctx = require("blink.cmp").get_context()
+  local keyword = ctx and ctx.line:sub(ctx.bounds.start_col, ctx.bounds.start_col + ctx.bounds.length - 1) or ""
+  local a_snip, b_snip = is_clean_snippet(a, keyword), is_clean_snippet(b, keyword)
+  if a_snip ~= b_snip then return a_snip end
+end
 
 return {
   "saghen/blink.cmp",
-  version = '1.*',
+  event = { "InsertEnter", "CmdlineEnter" },
+  build = function()
+    require('blink.cmp').build():pwait()
+  end,
+
   opts = {
     keymap = { preset = "super-tab" },
 
@@ -30,6 +66,7 @@ return {
     fuzzy = {
       sorts = {
         'exact',
+        snippets_first,
         'score',
         'sort_text',
       },
@@ -70,6 +107,8 @@ return {
         lua = { inherit_defaults = true, "lazydev" },
       },
       providers = {
+        -- default is fallbacks = { 'buffer' }: buffer words only when the LSP returns nothing
+        lsp = { fallbacks = {} },
         lazydev = {
           name = "LazyDev",
           module = "lazydev.integrations.blink",
@@ -79,13 +118,10 @@ return {
     },
   },
 
-  opts_extend = {
-    "sources.completion.enabled_providers",
-    "sources.compat",
-    "sources.default"
-  },
+  opts_extend = { "sources.default" },
 
   dependencies = {
+    'saghen/blink.lib',
     {
       "rafamadriz/friendly-snippets",
       config = function()
@@ -95,7 +131,6 @@ return {
     { "xzbdmw/colorful-menu.nvim" },
     {
       "L3MON4D3/LuaSnip",
-      version = "v2.*",
       build = "make install_jsregexp",
     },
     {

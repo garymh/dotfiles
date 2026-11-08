@@ -1,6 +1,5 @@
 local M = {
   "lewis6991/gitsigns.nvim",
-  enabled = true,
   event = "BufReadPost",
 }
 
@@ -45,28 +44,30 @@ function M.config()
     },
 
     on_attach                    = function(bufnr)
+      local buf = { buffer = bufnr }
+
       nmap("]g", function()
         if vim.wo.diff then return "]g" end
         vim.schedule(function() gitsigns.next_hunk() end)
         return "<Ignore>"
-      end, { expr = true }, "next git chunk")
+      end, { expr = true, buffer = bufnr }, "next git chunk")
 
       nmap("[g", function()
         if vim.wo.diff then return "[g" end
         vim.schedule(function() gitsigns.prev_hunk() end)
         return "<Ignore>"
-      end, { expr = true }, "previous git chunk")
+      end, { expr = true, buffer = bufnr }, "previous git chunk")
 
-      s_nmap("gld", [[<CMD>silent exec "!git -C %:p:h ksdiff"<CR>]], {}, "git diff in gui")
+      s_nmap("gld", [[<CMD>silent exec "!git -C %:p:h ksdiff"<CR>]], buf, "git diff in gui")
 
-      nmap("glR", gitsigns.reset_buffer, {}, "Reset entire buffer")
-      nmap("glp", gitsigns.preview_hunk, {}, "Preview hunk")
-      nmap("glr", gitsigns.undo_stage_hunk, {}, "Undo stage hunk")
-      nmap("gls", gitsigns.stage_hunk, {}, "Stage hunk")
-      nmap("glu", gitsigns.reset_hunk, {}, "Reset hunk")
-      nmap("gll", gitsigns.setloclist, {}, "Set changes to loclist")
-      nmap("glq", gitsigns.setqflist, {}, "Set changes to qflist")
-      nmap("yog", gitsigns.toggle_linehl, {}, "Toggle git line highlights")
+      nmap("glR", gitsigns.reset_buffer, buf, "Reset entire buffer")
+      nmap("glp", gitsigns.preview_hunk, buf, "Preview hunk")
+      nmap("glr", gitsigns.undo_stage_hunk, buf, "Undo stage hunk")
+      nmap("gls", gitsigns.stage_hunk, buf, "Stage hunk")
+      nmap("glu", gitsigns.reset_hunk, buf, "Reset hunk")
+      nmap("gll", gitsigns.setloclist, buf, "Set changes to loclist")
+      nmap("glq", gitsigns.setqflist, buf, "Set changes to qflist")
+      nmap("yog", gitsigns.toggle_linehl, buf, "Toggle git line highlights")
 
       -- map('v', '<leader>hs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
       -- map('v', '<leader>hr', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
@@ -82,7 +83,7 @@ function M.config()
 
       -- nmap("gld", "<CMD>", {}, "Git difftool")
 
-      oxmap('ig', ':<C-U>Gitsigns select_hunk<CR>', "in git hunk")
+      oxmap('ig', ':<C-U>Gitsigns select_hunk<CR>', buf, "in git hunk")
     end,
   })
 end

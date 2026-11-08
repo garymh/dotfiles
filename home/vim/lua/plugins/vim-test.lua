@@ -1,6 +1,5 @@
 local M = {
   "vim-test/vim-test",
-  enabled = true,
   ft = "ruby",
 }
 
@@ -46,11 +45,6 @@ function M.config()
   -- s_nmap("<leader>l", "<CMD>TestLast -fullpath -failfast -shuffle on<CR>",    "Test last")
   -- s_nmap("<leader>v", "<CMD>TestVisit -fullpath -failfast -shuffle on<CR>",   "Test visit")
   -- s_nmap("<leader>T", "<CMD>TestFile -fullpath -failfast -shuffle on<CR>",    "Test file")
-  s_nmap("<leader>tt", "<CMD>TestNearest<CR>", "Test nearest")
-  s_nmap("<leader>tl", "<CMD>TestLast<CR>", "Test last")
-  s_nmap("<leader>tv", "<CMD>TestVisit<CR>", "Test visit")
-  s_nmap("<leader>tf", "<CMD>TestFile<CR>", "Test file")
-
   -- vim.api.nvim_set_var("test#strategy", "neovim_sticky")
   -- vim.api.nvim_set_var("test#strategy", "neovim")
 

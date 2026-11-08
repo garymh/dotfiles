@@ -2,7 +2,6 @@ return {
   {
     "ray-x/go.nvim",
     dependencies = { "ray-x/guihua.lua" },
-    enabled = true,
     ft = "go",
     config = function()
       require("go").setup({
@@ -80,59 +79,10 @@ return {
         lsp_inlay_hints = {
           enable = false,
         },
-        diagnostic = {
-          underline = true,
-          signs = {
-            text = {
-              [vim.diagnostic.severity.ERROR] = "▌",
-              [vim.diagnostic.severity.WARN] = "▌",
-              [vim.diagnostic.severity.HINT] = "▌",
-              [vim.diagnostic.severity.INFO] = "▌",
-            },
-            numhl = {
-              [vim.diagnostic.severity.ERROR] = "DiagnosticError",
-              [vim.diagnostic.severity.WARN] = "DiagnosticWarn",
-              [vim.diagnostic.severity.HINT] = "DiagnosticHint",
-              [vim.diagnostic.severity.INFO] = "DiagnosticInfo",
-            },
-            texthl = {
-              [vim.diagnostic.severity.ERROR] = "DiagnosticError",
-              [vim.diagnostic.severity.WARN] = "DiagnosticWarn",
-              [vim.diagnostic.severity.HINT] = "DiagnosticHint",
-              [vim.diagnostic.severity.INFO] = "DiagnosticInfo",
-            },
-            severity = { min = vim.diagnostic.severity.WARN },
-          },
-          float = {
-            border = "rounded",
-            severity = { min = vim.diagnostic.severity.WARN },
-          },
-          severity_sort = true,
-          virtual_text = false,
-          update_in_insert = false,
-        },
+        -- a table here is passed to the global vim.diagnostic.config() and
+        -- overrides mason_lsp.lua's settings for every buffer
+        diagnostic = false,
       })
-
-      vim.b.disable_go_tests_stderr = false
-
-      s_nmap("<localleader>gi", vim.cmd.GoIfErr, {}, "GO: make an if err")
-      s_nmap("<localleader>i", vim.cmd.GoIfErr, "Go IfErr")
-      s_nmap("<leader>tt", function()
-        -- if vim.b.disable_go_tests_stderr == true then
-        -- 	vim.cmd([[GoTestFunc -F]])
-        -- else
-        vim.cmd([[GoTestFunc -v -F]])
-        -- end
-      end, "Test nearest")
-      s_nmap("<leader>tp", "<CMD>GoTestPkg -v -F --fail-fast --shuffle=on<CR>", "Test package")
-      s_nmap("<leader>T", "<CMD>GoTestFile -v -F --fail-fast --shuffle=on<CR>", "Test file")
-      s_nmap("<localleader>c", function()
-        require("go.comment").gen()
-      end, "Function comment")
-
-      s_nmap("<leader>ts", "<CMD>GoTestFunc -s -F -v<CR>", "Test visit")
-      s_nmap("grR", "<CMD>GoRename<CR>", "GoRename")
-      s_nmap("<m-cr>", vim.cmd.GoRun)
     end,
   },
 }

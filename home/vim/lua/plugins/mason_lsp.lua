@@ -51,7 +51,7 @@ return {
           },
 
           stylua = { enabled = false },
-          harper_ls = { filetypes = { "markdown", "text" } },
+          harper_ls = {}, -- settings live in after/lsp/harper_ls.lua
         },
         setup = {},
       }
@@ -169,7 +169,6 @@ return {
 
     "mason-org/mason.nvim",
     cmd = "Mason",
-    keys = { { "<cmd>Mason<cr>", desc = "Mason" } },
     build = ":MasonUpdate",
     opts_extend = { "ensure_installed" },
     opts = {

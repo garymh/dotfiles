@@ -1,7 +1,6 @@
 local M = {
   "folke/which-key.nvim",
   event = "VeryLazy",
-  enabled = true,
 }
 
 function M.config()

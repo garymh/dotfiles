@@ -1,7 +1,6 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    enabled = true,
     build = ":TSUpdate",
     opts = {
       ensure_install = {
@@ -148,19 +147,15 @@ return {
       local ts_swap = require("nvim-treesitter-textobjects.swap")
 
       s_noxmap("[M", function() ts_move.goto_previous_end("@function.outer", "textobjects") end, "Previous function end")
-      s_noxmap("[X", function() ts_move.goto_previous("@loop.outer", "textobjects") end, "Previous loop")
       s_noxmap("[d", function() ts_move.goto_previous("@conditional.outer", "textobjects") end, "Previous conditional")
       s_noxmap("[m", function() ts_move.goto_previous_start("@function.outer", "textobjects") end,
         "Previous function start")
       s_noxmap("[r", function() ts_move.goto_previous("@return.inner", "textobjects") end, "Previous return")
       s_noxmap("]M", function() ts_move.goto_next_end("@function.outer", "textobjects") end, "Next function end")
-      s_noxmap("]X", function() ts_move.goto_next("@loop.outer", "textobjects") end, "Next loop")
       s_noxmap("]d", function() ts_move.goto_next("@conditional.outer", "textobjects") end, "Next conditional")
       s_noxmap("]m", function() ts_move.goto_next_start("@function.outer", "textobjects") end, "Next function start")
       s_noxmap("]o", function() ts_move.goto_next_start("@loop.*", "textobjects") end, "Next loop start")
       s_noxmap("]r", function() ts_move.goto_next("@return.inner", "textobjects") end, "Next return")
-      s_noxmap("]s", function() ts_move.goto_next_start({ query = "@scope", query_group = "locals" }, "textobjects") end,
-        "Next scope")
       s_noxmap("]z", function() ts_move.goto_next_start({ query = "@fold", query_group = "folds" }, "textobjects") end,
         "Next fold")
 
@@ -215,7 +210,6 @@ return {
 
   {
     "chrisgrieser/nvim-various-textobjs",
-    enabled = true,
     -- operator-pending text objects: loaded on first buffer read instead of at startup
     event = "BufReadPost",
     dependencies = {

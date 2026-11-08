@@ -9,7 +9,6 @@ end
 local M = {
   "ibhagwan/fzf-lua",
   dependencies = { "elanmed/fzf-lua-frecency.nvim" },
-  enabled = true,
   keys = {
     { "<c-p>",    pick("files"),           desc = "files" },
     { "<m-k>",    pick("buffers"),         desc = "buffers" },

@@ -1,9 +1,6 @@
+-- cmd, filetypes, root_markers and formatter come from nvim-lspconfig's lsp/ruby_lsp.lua
 return {
-  cmd = { 'ruby-lsp' },
-  filetypes = { 'ruby', 'eruby' },
-  root_markers = { 'Gemfile', '.git' },
   init_options = {
-    formatter = 'auto',
     addonSettings = {
       ["Ruby LSP Rails"] = {
         enablePendingMigrationsPrompt = false,

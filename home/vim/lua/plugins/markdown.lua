@@ -4,12 +4,6 @@ return {
     ft = { "markdown" }, -- preview is off; only attach for markdown buffers
 
     -- dependencies = { "nvim-treesitter/nvim-treesitter" },
-    init = function()
-      package.preload["nvim-web-devicons"] = function()
-        require("mini.icons").mock_nvim_web_devicons()
-        return package.loaded["nvim-web-devicons"]
-      end
-    end,
     config = function()
       local presets = require("markview.presets").headings;
 

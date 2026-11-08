@@ -44,20 +44,26 @@ function Google(pat, lucky)
   fn.system(fn.printf("open 'https://%s%s'", url, query))
 end
 
--- bracket motion helper
+-- `{`/`}` without touching the jumplist, recentered. A closed fold counts as
+-- text: when the motion stops inside one (its blank line is hidden), carry on
+-- from the fold's far edge to the next visible blank line.
 function BracketMotion(motion, count)
-  local bracket, direction, commands
-  if motion == "down" then
-    bracket, direction, commands = "}", "j", "Wn"
-  else
-    bracket, direction, commands = "{", "k", "Wnb"
-  end
+  local down = motion == "down"
+  local bracket = down and "}" or "{"
+  local edge = down and vim.fn.foldclosedend or vim.fn.foldclosed
 
-  if vim.fn.foldclosed("search('^$', " .. commands .. ")") then
-    vim.fn.execute("keepjumps norm! " .. count .. bracket .. "zz")
-  else
-    vim.fn.execute("keepjumps norm! " .. count .. bracket .. direction .. bracket .. "zz")
+  for _ = 1, math.max(count, 1) do
+    vim.cmd("keepjumps normal! " .. bracket)
+    local line = vim.fn.line(".")
+    while edge(line) ~= -1 do
+      local far = edge(line)
+      vim.api.nvim_win_set_cursor(0, { far, 0 })
+      vim.cmd("keepjumps normal! " .. bracket)
+      line = vim.fn.line(".")
+      if (down and line <= far) or (not down and line >= far) then break end
+    end
   end
+  vim.cmd("normal! zz")
 end
 
 local typo_commands = {

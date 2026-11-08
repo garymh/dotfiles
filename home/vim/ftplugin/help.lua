@@ -1,7 +1,7 @@
-vim.o.list          = false
-vim.o.colorcolumn   = ""
-vim.o.concealcursor = "nc"
-vim.o.number        = nil
+vim.opt_local.list          = false
+vim.opt_local.colorcolumn   = ""
+vim.opt_local.concealcursor = "nc"
+vim.opt_local.number        = false
 
 -- vim.api.nvim_create_autocmd("FileType", {
 --   pattern = "help",

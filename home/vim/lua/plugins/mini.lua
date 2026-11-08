@@ -7,6 +7,15 @@ local M = {
   },
 }
 
+-- mini.icons stands in for nvim-web-devicons (markview, heirline): the first
+-- require() of the module loads mini.nvim and installs the mock
+function M.init()
+  package.preload["nvim-web-devicons"] = function()
+    require("mini.icons").mock_nvim_web_devicons()
+    return package.loaded["nvim-web-devicons"]
+  end
+end
+
 function M.config()
   -- mini.files
   s_nmap('<leader>e', function()
@@ -129,7 +138,6 @@ function M.config()
     make_global = { 'put', 'put_text' },
   })
   MiniMisc.setup_termbg_sync()
-  MiniMisc.setup_restore_cursor()
 
   -- mini.align (replaces vim-easy-align; 'ga' operator/visual are the defaults)
   require("mini.align").setup()
@@ -307,7 +315,6 @@ function M.config()
     { "{", desc = "{} block" },
     { "}", desc = "{} with ws" },
     { '"', desc = '" string' },
-    { "o", desc = "loop" },
     { "x", desc = "lhs" },
     { "y", desc = "rhs" },
     { "!", desc = "diagnostic" },
@@ -331,7 +338,7 @@ function M.config()
     for _, obj in ipairs(objects) do
       local desc = obj.desc
       if prefix:sub(1, 1) == "i" then desc = desc:gsub(" with ws", "") end
-      ret[#ret + 1] = { prefix .. obj[1], desc = obj.desc }
+      ret[#ret + 1] = { prefix .. obj[1], desc = desc }
     end
   end
   require("which-key").add(ret, { notify = false })

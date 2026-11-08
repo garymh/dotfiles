@@ -8,10 +8,6 @@ local function repo_globals()
 end
 
 return {
-  cmd = { "lua-language-server" },
-  filetypes = { "lua" },
-  root_markers = { ".luarc.json", ".luarc.jsonc" },
-  single_file_support = true,
   settings = {
     Lua = {
       doc = {
@@ -50,9 +46,9 @@ return {
       completion = {
         callSnippet = "Replace",
       },
-    },
-    runtime = {
-      version = "LuaJIT",
+      runtime = {
+        version = "LuaJIT",
+      },
     },
   }
 }
