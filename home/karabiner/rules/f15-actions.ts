@@ -40,8 +40,16 @@ const f15HideAppRule = rule("opt+F15 hide frontmost app")
       .to(hideEvent),
   ]);
 
+// Matches cmd+caps_lock on qmkless keyboards (action-key.ts).
+const f15CmdRule = rule("cmd+F15 -> F17")
+  .manipulators([
+    map("f15", "left_command")
+      .to("f17"),
+  ]);
+
 export default [
   f15ActionRule,
   f15ShiftActionRule,
   f15HideAppRule,
+  f15CmdRule,
 ];

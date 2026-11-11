@@ -26,9 +26,13 @@ function actionKeyManipulators(fromKey: "caps_lock" | "f15") {
       .to(hideEvent)
       .condition(onDevice("qmkless")),
 
-    // cmd+key -> cmd+f15. currently Moom activator
+    // cmd+caps_lock -> plain f17 (cmd dropped; f17 is unbound elsewhere); cmd+f15 stays cmd+f15.
     map(fromKey, "left_command")
-      .to("f15", "left_command")
+      .to(
+        fromKey === "caps_lock"
+          ? { key_code: "f17" }
+          : { key_code: "f15", modifiers: ["left_command"] },
+      )
       .condition(onDevice("qmkless")),
 
     ...shiftDispatch.map(([app, event]) =>

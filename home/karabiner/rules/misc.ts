@@ -103,11 +103,11 @@ const kvmSwitchRule = rule("KVM?").manipulators([
   ),
 ]);
 
-const functionKeyDiscordRule = rule("F13/F14/F17 -> Discord").manipulators([
-  map("f13").to(toApp("Discord")),
-  map("f14").to(toApp("Discord")),
-  map("f17").to(toApp("Discord")),
-]);
+// const functionKeyDiscordRule = rule("F13/F14/F17 -> Discord").manipulators([
+//   // map("f13").to(toApp("Discord")),
+//   // map("f14").to(toApp("Discord")),
+//   // map("f17").to(toApp("Discord")),
+// ]);
 
 const f16HyperFRule = rule("F16").manipulators([
   map("f16").to("f", [...hyperMods]),
@@ -121,6 +121,6 @@ export default [
   mouseTest2Rule,
   launchAppLayer,
   kvmSwitchRule,
-  functionKeyDiscordRule,
+  // functionKeyDiscordRule,
   f16HyperFRule,
 ];
