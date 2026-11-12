@@ -1,46 +1,45 @@
 const { isDocked } = require("../utils.js");
 
-const config = {
-  mqtt_host: "homeassistant.local",
-  mqtt_user: "gary",
-  mqtt_port: "1883",
-  debug: false,
-};
+const TOPIC = "minimon";
 
-const passPromise = hs.task.shell(
-  "security find-generic-password -a hammerspoon -s homeassistant -w",
-);
+// Created once the keychain lookup returns; publish() before then only records the value.
+let client = null;
+let lastPublished = null;
 
-async function mqttPublish(topic, message) {
-  const pass = (await passPromise).stdout.trim();
-  if (!pass) {
-    console.warn("[mqtt] no password from keychain");
-    return;
-  }
-
-  const cmd =
-    "/opt/homebrew/bin/mosquitto_pub -r -h " +
-    config.mqtt_host +
-    " -u " +
-    config.mqtt_user +
-    ' -P "' +
-    pass +
-    '"' +
-    " -p " +
-    config.mqtt_port +
-    " -t " +
-    topic +
-    ' -m "' +
-    message +
-    '"';
-  if (config.debug) console.log("Command: " + cmd);
-
-  const res = await hs.task.shell(cmd);
-  if (config.debug)
-    console.log(
-      "rc=" + res.exitCode + " stdout=" + res.stdout + " stderr=" + res.stderr,
-    );
+function publishLatest() {
+  if (lastPublished == null) return;
+  client
+    .publish(TOPIC, lastPublished, { retain: true })
+    .catch((e) => console.log("[mqtt] " + e));
 }
+
+// While the client is connecting or reconnecting, its "connected" listener publishes the value.
+function publish(value) {
+  lastPublished = value;
+  if (!client) return;
+  if (client.isConnected) publishLatest();
+  else if (client.state === "disconnected") {
+    // reconnectInterval doesn't retry a failed first connect(); the next publish() does.
+    client.connect().catch((e) => console.log("[mqtt] " + e));
+  }
+}
+
+// Rejects with a plain object on a non-zero exit, e.g. a missing item (upstream-issues.md TASK-1).
+hs.task
+  .shell("security find-generic-password -a hammerspoon -s homeassistant -w")
+  .then((r) => {
+    client = hs.mqtt.create("mqtt://homeassistant.local", {
+      username: "gary",
+      password: r.stdout.trim(),
+      reconnectInterval: 5,
+    });
+    client.on("connected", publishLatest);
+    client.on("disconnected", (reason) => {
+      if (reason) console.log("[mqtt] connection lost: " + reason);
+    });
+    if (lastPublished != null) publish(lastPublished);
+  })
+  .catch((e) => console.warn("[mqtt] keychain lookup failed: " + JSON.stringify(e)));
 
 // Resolve what to mirror for `app`, or null when there is nothing to publish.
 function minimonValue(app, override) {
@@ -70,12 +69,11 @@ function minimonValue(app, override) {
 
 // `force` republishes an unchanged value (app switches). Title changes don't: a spinner can retitle
 // a window several times a second.
-async function dostuff(app, override, force) {
+function dostuff(app, override, force) {
   const value = minimonValue(app, override);
   if (value == null) return;
   if (!force && value === lastPublished) return;
-  lastPublished = value;
-  await mqttPublish("minimon", value);
+  publish(value);
 }
 
 // AXTitleChanged is the only way to see a title change while the app stays frontmost (Ghostty tab
@@ -88,7 +86,6 @@ const TITLE_DEBOUNCE = 0.3;
 const TITLE_WATCH_APPS = ["Ghostty"];
 
 const watchedApps = new Map();
-let lastPublished = null;
 
 let titleDebounce = null;
 
@@ -101,7 +98,7 @@ function onTitleChanged(notification, element) {
   if (titleDebounce) titleDebounce.stop();
   titleDebounce = hs.timer.doAfter(TITLE_DEBOUNCE, () => {
     titleDebounce = null;
-    dostuff(app).catch((e) => console.log("[mqtt] title change: " + e));
+    dostuff(app);
   });
 }
 
@@ -160,31 +157,22 @@ function onAppDidTerminate(app) {
   unwatchAppTitles(app);
 }
 
-async function onAppDidActivate(app) {
-  try {
-    if (!app) return;
-    const name = app.name;
-    if (!launchingApps.has(name)) watchAppTitles(app);
+function onAppDidActivate(app) {
+  if (!app) return;
+  const name = app.name;
+  if (!launchingApps.has(name)) watchAppTitles(app);
 
-    if (name === "Mail") {
-      hs.osascript
-        .applescript(MAIL_JUNK_SCRIPT)
-        .then((r) => {
-          if (!r.success) console.log("[mqtt] mail script failed: " + r.raw);
-        })
-        .catch((e) => console.log("[mqtt] mail script error: " + e));
-    }
-
-    if (!isDocked()) return;
-
-    if (name === "Firefox Developer Edition") {
-      await dostuff(app, "Work", true);
-    } else {
-      await dostuff(app, null, true);
-    }
-  } catch (e) {
-    console.log("[mqtt] " + e);
+  if (name === "Mail") {
+    hs.osascript
+      .applescript(MAIL_JUNK_SCRIPT)
+      .then((r) => {
+        if (!r.success) console.log("[mqtt] mail script failed: " + r.raw);
+      })
+      .catch((e) => console.log("[mqtt] mail script error: " + e));
   }
+
+  if (!isDocked()) return;
+  dostuff(app, name === "Firefox Developer Edition" ? "Work" : null, true);
 }
 
 hs.application.on("willLaunch", onAppWillLaunch);
