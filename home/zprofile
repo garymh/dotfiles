@@ -30,7 +30,6 @@ export NEXTWORD_DATA_PATH="$HOME/.config/nextword-data"
 export BOB_CONFIG="$HOME/.config/bob/config.json"
 
 # App-specific
-export OPENCODE_DISABLE_SHARE="true"
 export NEOVIDE_FRAME="transparent"
 export NEOVIDE_FORK=1
 export GF_BRANCH_SKIP_REMOTE_BRANCHES="yes"
@@ -48,7 +47,6 @@ for d (
     $HOME_DIR/zsh/bin
     $HOME/.local/bin
     $HOME/go/bin
-    $HOME/.opencode/bin
     $HOME/Library/pnpm/bin
     $HOME/.spicetify
     $HOME/.yarn/bin

@@ -24,9 +24,7 @@ alias eghost='v $HOME/.config/ghostty/config'
 alias ewez='v $HOME/.wezterm.lua'
 alias ealacritty='v $DOTFILES/home/alacritty.toml'
 
-alias eopen='v $HOME/.config/opencode/opencode.jsonc'
-
-alias oc="opencode"
+alias eomp='v $HOME/.omp/agent/config.yml'
 
 alias folder-sizes="du -sh * | sort -hr | head"
 alias file_size="du -sh"

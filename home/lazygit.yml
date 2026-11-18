@@ -18,7 +18,7 @@ gui:
 customCommands:
   - key: "K"
     context: "files"
-    description: "Generate commit message with OpenCode"
+    description: "Generate commit message with omp"
     command: "git-ai-commit"
     output: terminal
   - key: "<c-v>"

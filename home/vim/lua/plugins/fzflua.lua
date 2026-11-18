@@ -32,7 +32,7 @@ local M = {
     { "<space>r", pick("oldfiles"), desc = "list old files" },
     { "<space>y", vim.cmd.YankyRingHistory, desc = "yank history" },
     { "<space>d", pick("files", { cwd = "~/code/dotfiles", prompt = "Dotfiles ❯ " }), desc = "dotfiles" },
-    { "<space>o", pick("files", { cwd = "~/.config/opencode", prompt = "OpenCode ❯ " }), desc = "opencode" },
+    { "<space>o", pick("files", { cwd = "~/.agents", prompt = "Agents ❯ " }), desc = "agent skills and docs" },
     { "<space>i", pick("files", { cwd = "~/.config/stories", prompt = "Stories ❯ " }), desc = "stories" },
 
     -- `live_grep{resume=true}` is what the deprecated `live_grep_resume` shim forwards to.

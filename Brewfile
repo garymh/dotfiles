@@ -48,7 +48,6 @@ brew 'mas'
 brew 'mosh'
 brew 'noti'
 brew 'nowplaying-cli'
-brew 'opencode'
 brew 'oven-sh/bun/bun', trusted: true
 brew 'pandoc'
 brew 'pillow'

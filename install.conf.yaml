@@ -83,8 +83,11 @@
     ~/.claude:
       path: home/zsh/private/claude/
       if: "[ `uname` = Darwin ]"
-    ~/.config/opencode:
-      path: home/zsh/private/opencode/
+    ~/.pi/agent/settings.json:
+      path: home/zsh/private/pi/settings.json
+      if: "[ `uname` = Darwin ]"
+    ~/.pi/agent/AGENTS.md:
+      path: home/zsh/private/agents/AGENTS.md
       if: "[ `uname` = Darwin ]"
     ~/.omp/agent/config.yml:
       path: home/zsh/private/omp/config.yml
@@ -104,6 +107,8 @@
       description: Fixing up Dock
     - command: ./scripts/macos/hide_folders.sh
       description: Hiding macos folders
+    - command: "[ -x ~/.bun/bin/omp ] || /opt/homebrew/bin/bun install -g @oh-my-pi/pi-coding-agent"
+      description: Installing oh-my-pi (omp)
     - command: chmod 700 ~/.ssh 2>/dev/null || true
       description: SSH dir perms
     - command: chmod 600 ~/.ssh/id_* ~/.ssh/*.pem 2>/dev/null || true

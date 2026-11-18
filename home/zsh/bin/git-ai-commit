@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROMPT='Generate a concise git commit message for these staged changes. Output ONLY the raw commit message with no markdown, no code blocks, no backticks, no explanations.'
-if [ -f .git/commit-msg ] && grep -q 'Changelog:' .git/commit-msg; then
-    PROMPT="$PROMPT Use GitLab commit style with a Changelog trailer (e.g. 'Changelog: fixed' or 'Changelog: added'). Valid values: added, fixed, changed, deprecated, removed, security, performance, other."
-else
-    PROMPT="$PROMPT Use conventional commit format."
-fi
+PROMPT='Generate a concise git commit message for these staged changes. Output ONLY the raw commit message with no markdown, no code blocks, no backticks, no explanations. Use conventional commit format.'
 
 # Stat overview + diff without minified/lock files, capped so huge staged
 # changes (vendored bundles etc.) stay well inside the model's context.

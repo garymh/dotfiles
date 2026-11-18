@@ -1,6 +1,5 @@
 # Compiled source #
 ###################
-*.com
 *.class
 *.dll
 *.exe
@@ -33,12 +32,13 @@
 ._*
 .Spotlight-V100
 .Trashes
-Icon?
+# macOS custom-folder-icon file is literally "Icon\r"; a bare Icon/Icon? also
+# matches icons/ dirs (core.ignorecase), so match the control character instead.
+Icon[[:cntrl:]]
 ehthumbs.db
 Thumbs.db
 .AppleDouble
 .LSOverride
-Icon
 ._*
 
 private
