@@ -8,8 +8,8 @@ export const devices = {
   ergo: [{ vendor_id: 12951, product_id: 8208 }],
   nuphy_dongle: [{ vendor_id: 6645, product_id: 12871 }],
   mouse: [{ vendor_id: 5426, product_id: 123 }],
+  // Keyboards without QMK firmware: Karabiner emulates what the NuPhy/Lemokey QMK keymaps do.
   qmkless: [
-    { vendor_id: 6645 },
     { is_built_in_keyboard: true },
     { vendor_id: 1452, product_id: 834 },
   ],

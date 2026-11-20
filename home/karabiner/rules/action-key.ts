@@ -26,13 +26,9 @@ function actionKeyManipulators(fromKey: "caps_lock" | "f15") {
       .to(hideEvent)
       .condition(onDevice("qmkless")),
 
-    // cmd+caps_lock -> plain f17 (cmd dropped; f17 is unbound elsewhere); cmd+f15 stays cmd+f15.
+    // cmd+caps_lock / cmd+f15 -> plain f17 (cmd dropped; f17 is unbound elsewhere).
     map(fromKey, "left_command")
-      .to(
-        fromKey === "caps_lock"
-          ? { key_code: "f17" }
-          : { key_code: "f15", modifiers: ["left_command"] },
-      )
+      .to("f17")
       .condition(onDevice("qmkless")),
 
     ...shiftDispatch.map(([app, event]) =>
