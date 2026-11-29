@@ -31,7 +31,7 @@ local M = {
         },
       },
       filter = function(buf)
-        return vim.bo[buf].filetype ~= "markdown"
+        return not vim.tbl_contains({ "markdown", "omp" }, vim.bo[buf].filetype)
             and vim.g.snacks_dim ~= false
             and vim.b[buf].snacks_dim ~= false
             and vim.bo[buf].buftype == ""

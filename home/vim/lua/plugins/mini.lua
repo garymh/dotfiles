@@ -254,7 +254,7 @@ function M.config()
   })
 
   vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "markdown" },
+    pattern = { "markdown", "omp" },
     callback = function()
       vim.b.miniai_config = {
         custom_textobjects = {

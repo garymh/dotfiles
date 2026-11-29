@@ -15,7 +15,8 @@
       },
       {
         "language": [
-          "markdown"
+          "markdown",
+          "omp"
         ],
         "path": "./markdown.json"
       }
