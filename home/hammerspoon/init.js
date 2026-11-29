@@ -5,6 +5,7 @@ if (hs.ipc.isBinaryInstalled("/opt/homebrew/bin")) {
 }
 
 const { setHandler } = require("./send-to-omnifocus.js");
+require("./karabiner-commands.js");
 
 require("./watchers.js");
 

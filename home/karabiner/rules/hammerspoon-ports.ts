@@ -65,13 +65,13 @@ const muteFirefoxTabRule = rule("Hyper+N -> mute Firefox tab")
     map("n", [...hyperMods]).to(toScript("mute-firefox-tab.applescript")),
   ]);
 
-// Hyper+O → send() over hs.ipc. Unlike `open hammerspoon2://…`, IPC doesn't activate HS2, so
-// frontmost() is still the source app. Needs HS2 running with hs.ipc.start().
+// Hyper+O → the `omnifocus` command for Hammerspoon 2's karabiner-commands.js, which listens on
+// send_user_command's default endpoint. Unlike `open hammerspoon2://…` this doesn't activate HS2,
+// so frontmost() is still the source app, and unlike a shell_command running `hs2` it starts no
+// process.
 const sendToOmnifocusRule = rule("Hyper+O -> send to OmniFocus")
   .manipulators([
-    map("o", [...hyperMods]).to$(
-      `/opt/homebrew/bin/hs2 --no-prompt <<< 'require("./send-to-omnifocus.js").send()'`,
-    ),
+    map("o", [...hyperMods]).toSendUserCommand({ command: "omnifocus" }),
   ]);
 
 export default [

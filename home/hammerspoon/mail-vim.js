@@ -20,12 +20,13 @@ const AX_EVENTS = [
 const COALESCE = 0.05;
 const DEBUG = false;
 
-// Debug log goes to a file: console output is <private> in the unified log (upstream-issues.md HS2-5).
+// console.log text is <private> in the unified log (upstream-issues.md HS2-5); read it back with
+// hs.consoleHistory({search: "[mail-vim]"}) over hs2.
 let lastDebug = null;
 function debug(line) {
   if (!DEBUG || line === lastDebug) return;
   lastDebug = line;
-  hs.fs.append("/tmp/mail-vim.log", Date.now() + " " + line + "\n");
+  console.log("[mail-vim] " + line);
 }
 
 let published = null;

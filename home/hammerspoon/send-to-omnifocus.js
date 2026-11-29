@@ -1,7 +1,8 @@
 // send-to-omnifocus.js — files the frontmost app's current item to OmniFocus via per-app AppleScript.
-// Primary trigger: Karabiner's Hyper+O runs send() over hs.ipc (`hs2`), which doesn't activate HS2,
-// so frontmost() is the source app. Fallback: `open hammerspoon2://omnifocus`, which does activate
-// HS2, so the source app comes from lastSourceApp instead.
+// Primary trigger: Karabiner's Hyper+O sends the `omnifocus` user command to karabiner-commands.js,
+// which doesn't activate HS2, so frontmost() is the source app (`hs2` running send() behaves the
+// same). Fallback: `open hammerspoon2://omnifocus`, which does activate HS2, so the source app comes
+// from lastSourceApp instead.
 
 const DIR = hs.appinfo.configDir;
 // Resolve against configDir, not the CWD (hs.fs.chdir() can move it).
