@@ -17,7 +17,6 @@ export MANPATH="/opt/homebrew/share/man:${MANPATH:-}"
 
 # Tool config
 export HOMEBREW_BAT=1
-export HOMEBREW_BUNDLE_FILE_PATH="$DOTFILES/Brewfile"
 export HOMEBREW_DOWNLOAD_CONCURRENCY="auto"
 export HOMEBREW_CASK_OPTS="--fontdir=~/Library/Fonts"
 export HOMEBREW_DISPLAY_INSTALL_TIMES=1

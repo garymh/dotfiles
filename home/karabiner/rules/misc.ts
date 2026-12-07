@@ -8,6 +8,7 @@ import {
   toSetVar,
 } from "karabiner.ts";
 
+import { inApp } from "../apps.ts";
 import { onDevice } from "../devices.ts";
 import { hyperMods } from "../hyper.ts";
 import { toRunAction } from "../applescripts.ts";
@@ -113,6 +114,10 @@ const f16HyperFRule = rule("F16").manipulators([
   map("f16").to("f", [...hyperMods]),
 ]);
 
+const dorionCmdWHideRule = rule("|dorion| ⌘w → ⌘h", inApp("dorion")).manipulators([
+  map("w", "command").to("h", "left_command"),
+]);
+
 export default [
   clearNotificationsRule,
   copySafariURL,
@@ -123,4 +128,5 @@ export default [
   kvmSwitchRule,
   // functionKeyDiscordRule,
   f16HyperFRule,
+  dorionCmdWHideRule,
 ];

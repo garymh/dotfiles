@@ -16,6 +16,7 @@ export const baseDispatch: Array<
   ["discord", toKey("k", "left_command")],
   ["preview", toKey("1", ["left_command", "left_option"])],
   ["safari", toKey("b", ["left_shift", "left_command"])],
+  ["taskpaper", toKey("s", ["left_option", "left_command"])],
   ["onep", toKey("r", "left_command")],
   ["escapeApps", toKey("escape")],
 ];

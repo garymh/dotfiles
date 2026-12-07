@@ -351,8 +351,24 @@ return {
         return nil, nil
       end
 
+      -- `brew "x"` / `cask "x"` lines in Brewfile*: open the homepage via `brew home`
+      local function brewfile(path)
+        if not vim.fn.expand("%:t"):match("^%.?Brewfile") or path:find("://") then
+          return nil, nil
+        end
+        local kind, name = vim.api.nvim_get_current_line():match([=[^%s*(%a+)%s+["']([^"']+)["']]=])
+        if kind ~= "brew" and kind ~= "cask" then
+          return nil, nil
+        end
+        return vim.system({ "brew", "home", kind == "cask" and "--cask" or "--formula", name }, { text = true }, function(res)
+          if res.code ~= 0 then
+            vim.schedule(function() vim.notify(res.stderr, vim.log.levels.ERROR, { title = "brew home" }) end)
+          end
+        end)
+      end
+
       oh.setup({
-        handlers = { github_url, git_url, oh.issue, oh.commit, oh.native },
+        handlers = { brewfile, github_url, git_url, oh.issue, oh.commit, oh.native },
       })
     end,
   },

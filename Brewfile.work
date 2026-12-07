@@ -1,0 +1,5 @@
+# Work machine: shared Brewfile plus work-only packages.
+# realpath: brew reads this through the ~/.Brewfile symlink.
+instance_eval(File.read(File.join(File.dirname(File.realpath(__FILE__)), 'Brewfile')))
+
+cask 'swiftbar'

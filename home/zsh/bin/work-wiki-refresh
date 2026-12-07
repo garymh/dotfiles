@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# work-wiki-refresh: headless omp run of the Work wiki's "Handbook refresh" (see ~/Vaults/Work/AGENTS.md).
+# usage: work-wiki-refresh [omp flags...]   e.g. work-wiki-refresh --model opus --max-cost 5
+
+set -euo pipefail
+
+exec omp -p --cwd "$HOME/Vaults/Work" --auto-approve "$@" \
+  "Do the AGENTS.md session startup, then run the Handbook refresh operation end to end against origin/main of ~/code/fleet: re-snapshot changed tracked files, update source summaries and dependent pages, handle new/deleted/renamed files, update index.md, lint touched pages, and append the refresh entry to log.md. If nothing under handbook/ changed since the baseline commit, edit nothing and say so."

@@ -7,3 +7,4 @@
 --map-syntax Capfile:Ruby
 --map-syntax .pryrc:Ruby
 --map-syntax Brewfile:Ruby
+--map-syntax Brewfile.*:Ruby

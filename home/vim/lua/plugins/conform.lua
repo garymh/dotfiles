@@ -35,13 +35,8 @@ function M.config()
   conform.setup({
     formatters_by_ft = {
       lua        = { lsp_format = "prefer" },
-      go         = {
-        "gofumpt",
-        "golines",
-        "goimports",
-        "goimports-reviser",
-        lsp_format = "fallback",
-      },
+      -- gofmt-compatible only: Fleet's linter enforces gofmt, and gofumpt/golines/reviser rewrite untouched lines
+      go         = { "goimports", lsp_format = "fallback" },
       edn        = { "zprint" },
       html       = { "prettier" },
       json       = { "jq" },

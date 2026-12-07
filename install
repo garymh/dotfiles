@@ -12,6 +12,16 @@ cd "${BASEDIR}"
 git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
 git submodule update --init --recursive "${DOTBOT_DIR}"
 
+# Profile selects Brewfile.<profile> via the ~/.Brewfile link. A bare ./install keeps
+# whatever profile ~/.Brewfile already points at, so the work Mac never falls back to personal.
+current_brewfile="$(readlink ~/.Brewfile 2>/dev/null || true)"
+export DOTFILES_PROFILE="${DOTFILES_PROFILE:-${current_brewfile##*Brewfile.}}"
+export DOTFILES_PROFILE="${DOTFILES_PROFILE:-personal}"
+if [[ ! -f "Brewfile.${DOTFILES_PROFILE}" ]]; then
+  echo "Unknown profile '${DOTFILES_PROFILE}': no Brewfile.${DOTFILES_PROFILE}" >&2
+  exit 1
+fi
+
 # Cache sudo credentials upfront and keep the session alive for the whole
 # run so dotbot and any nested sudo calls share one authorization.
 # ponytail: 60s refresh loop, bump interval if sudoers timestamp_timeout < 60

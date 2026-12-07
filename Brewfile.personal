@@ -1,0 +1,44 @@
+# Personal machine: shared Brewfile plus personal-only packages.
+# realpath: brew reads this through the ~/.Brewfile symlink.
+instance_eval(File.read(File.join(__dir__, 'Brewfile')))
+
+tap 'osx-cross/arm', trusted: true
+tap 'osx-cross/avr', trusted: true
+tap 'qmk/qmk', trusted: true
+
+brew 'homeassistant-cli'
+brew 'imessage-exporter'
+brew 'nowplaying-cli'
+brew 'qmk/qmk/qmk', trusted: true
+brew 'spicetify-cli'
+brew 'wallpaper'
+brew 'yt-dlp'
+
+cask 'brave-browser'
+cask 'clop'
+cask 'fission'
+cask 'iina'
+cask 'permute'
+cask 'calibre'
+cask 'discord'
+cask 'llama.cpp'
+cask 'lm-studio'
+cask 'obs'
+cask 'openscad@snapshot'
+cask 'orcaslicer'
+cask 'signal'
+cask 'steam'
+cask 'superduper'
+cask 'telegram-desktop'
+go 'github.com/betterdiscord/cli'
+
+mas 'Aeronaut', id: 6_670_275_450
+mas 'Blankie', id: 6_740_096_581
+mas 'Brother P-touch Editor', id: 1_453_365_242
+mas 'Home Assistant', id: 1_099_568_401
+mas 'Itsyhome', id: 6_758_070_650
+mas 'Pixelmator Pro', id: 1_289_583_905
+mas 'Reeder', id: 1_529_448_980
+mas 'Silicio', id: 933_627_574
+mas 'Sink It', id: 6_449_873_635
+mas 'Windows App', id: 1_295_203_466

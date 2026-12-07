@@ -32,10 +32,12 @@ window-vsync                      = false
 adjust-underline-position  = -2
 adjust-underline-thickness = -10
 
-font-family           = DispatchMono
+# font-family           = DispatchMono
+# font-family           = Luciole Mono
+font-family           = OpenMonoKinky Condensed
 font-size             = 18
 font-thicken-strength = 255
-font-thicken          = false
+font-thicken          = true
 font-feature          = -calt  # disable contextual alternates (prevents automatic glyph substitutions)
 font-feature          = -dlig  # disable discretionary ligatures (e.g. stylistic ligature pairs)
 font-feature          = -liga  # disable standard ligatures (e.g. fi, fl, ffi)
@@ -46,7 +48,7 @@ font-feature          = onum   # enable old-style (non-lining) numerals
 # font-feature          = cv03   # (commented) character variant 03 — alternate glyph forms
 # font-feature          = cv04   # (commented) character variant 04 — alternate glyph forms
 
-adjust-cell-height    = 0%
+adjust-cell-height    = 3%
 adjust-cell-width     = 0%
 
 config-file = ?auto/theme.ghostty

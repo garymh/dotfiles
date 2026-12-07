@@ -30,9 +30,11 @@ export const apps = {
     "^com\\.github\\.wez\\.wezterm",
     "^com\\.mitchellh\\.ghostty",
   ],
+  taskpaper: ["^com\\.hogbaysoftware\\.TaskPaper3$"],
   calendar: ["^com\\.apple\\.iCal$"],
   omnifocus4: ["^com\\.omnigroup\\.OmniFocus4$"],
   discord: ["^com\\.hnc\\.Discord$"],
+  dorion: ["^com\\.spikehd\\.dorion$"],
   wezterm: ["^com\\.github\\.wez\\.wezterm$"],
   silicio: ["^de\\.janbolz\\.silicio$"],
   // Apps whose F15 action is just "send escape"
