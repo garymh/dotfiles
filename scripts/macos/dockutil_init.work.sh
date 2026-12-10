@@ -1,0 +1,18 @@
+dockutil --remove all
+dockutil --add "/Applications/Safari.app"
+dockutil --add '' --type small-spacer --before "Safari"
+dockutil --add "/Applications/Firefox.app"
+dockutil --add "/Applications/Google Chrome.app"
+dockutil --add '' --type small-spacer --section apps --after "Google Chrome"
+dockutil --add "/System/Applications/Messages.app"
+dockutil --add '' --type small-spacer --section apps --after "Messages"
+dockutil --add "/Applications/Ghostty.app"
+dockutil --add "/Applications/OmniFocus.app"
+dockutil --add '' --type small-spacer --section apps --after "OmniFocus"
+dockutil --add "/Applications/Obsidian.app"
+dockutil --add "/Applications/Slack.app"
+dockutil --add '' --type small-spacer --section apps --after "Slack"
+dockutil --add "/Applications/Calendar.app"
+dockutil --add '' --type small-spacer --section apps --after "Calendar"
+dockutil --add "/Applications/System Settings.app"
+dockutil --add "$HOME/Downloads" --view list --display folder --sort dateadded
