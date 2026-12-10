@@ -12,7 +12,7 @@ Inputs and outputs:
 - `home/hammerspoon/upstream-issue-drafts.md` — issue write-ups for unreported items (gitignored).
 - `home/hammerspoon/*.js`, `.agents/AGENTS.md` — the only tracked files this review may change.
 
-Everything below `H=~/code/Hammerspoon2`; `HS2=/opt/homebrew/bin/hs2`; `SKILL=.claude/skills/hs2-upstream-review`.
+Everything below `H=~/code/Hammerspoon2`; `HS2="/Applications/Hammerspoon 2.app/Contents/MacOS/hs2"` (the CLI ships in the app bundle; `/opt/homebrew/bin/hs2` exists only if `hs.ipc` installed it); `SKILL=.claude/skills/hs2-upstream-review`.
 
 ## 1. Range
 
@@ -61,14 +61,14 @@ Then, every time:
 
 ```sh
 pgrep -fl 'Hammerspoon 2.app/Contents/MacOS'            # exactly one process (HS2‑4)
-printf '1+1\n' | $HS2 --no-prompt                       # 2
-printf 'typeof hs.<api added in this range>\n' | $HS2 --no-prompt   # proves the new build is the one running
-printf 'hs.activeObjects().map(o => o.toString()).join(" | ")\nString(hs.ax)\n' | $HS2 --no-prompt
+printf '1+1\n' | "$HS2" --no-prompt                       # 2
+printf 'typeof hs.<api added in this range>\n' | "$HS2" --no-prompt   # proves the new build is the one running
+printf 'hs.activeObjects().map(o => o.toString()).join(" | ")\nString(hs.ax)\n' | "$HS2" --no-prompt
 /usr/bin/log show --last 10m --style compact \
   --predicate 'subsystem == "net.tenshu.Hammerspoon-2" && (messageType == error || messageType == fault)'
 ```
 
-`activeObjects` should list the camera, the `karabiner_cli` task, the MQTT client (`connected` once it has published), the F20 hotkey (`keyCode 90, modifiers 0`) and the `send_user_command` socket (`<HSUnixDatagramSocket: bound, …/user_command_receiver.sock>`, from `karabiner-commands.js`; Hyper+O depends on it). AX watchers are module-owned and don't appear there; `String(hs.ax)` counts them (`mail-vim.js` holds 5 while Mail runs, `watchers/mqtt.js` 1 per watched Ghostty) — record the count before installing and compare after. Restart with `launchctl kickstart -k gui/$(id -u)/com.user.hammerspoon2`, never `hs.reload()` (double instance, §5 of the notes). Two processes → `kill` the one not owned by the agent, then kickstart.
+`activeObjects` should list the camera, the `karabiner_cli` task, the MQTT client (`connected` once it has published), the F20 hotkey (`keyCode 90, modifiers 0`) and the `send_user_command` socket (`<HSUnixDatagramSocket: bound, …/user_command_receiver.sock>`, from `karabiner-commands.js`; Hyper+O depends on it). AX watchers are module-owned and don't appear there; `String(hs.ax)` counts them (`vim-lists.js` holds 5 per running app in its `APPS` table — Mail, NetNewsWire — `watchers/mqtt.js` 1 per watched Ghostty) — record the count before installing and compare after. Restart with `launchctl kickstart -k gui/$(id -u)/com.user.hammerspoon2`, never `hs.reload()` (double instance, §5 of the notes). Two processes → `kill` the one not owned by the agent, then kickstart.
 
 ## 4. Live-verify
 
