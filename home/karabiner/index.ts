@@ -26,7 +26,7 @@ import f15Actions from "./rules/f15-actions.ts";
 import ghostty from "./rules/ghostty.ts";
 import hammerspoonPorts from "./rules/hammerspoon-ports.ts";
 import mail from "./rules/mail.ts";
-import mailVim from "./rules/mail-vim.ts";
+import vimLists from "./rules/vim-lists.ts";
 import mediaKeys from "./rules/media-keys.ts";
 import misc from "./rules/misc.ts";
 import moom from "./rules/moom.ts";
@@ -52,7 +52,7 @@ writeToProfile(
   [
     ...modifiers,
     ...mail,
-    ...mailVim,
+    ...vimLists,
     ...browsers,
     ...ghostty,
     ...terminal,

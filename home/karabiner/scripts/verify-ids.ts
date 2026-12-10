@@ -24,6 +24,7 @@ async function extractIdentifier(appName: string): Promise<string> {
 const appNameByKey: Partial<Record<keyof typeof apps, string>> = {
   calendar: "Calendar",
   mail: "Mail",
+  netnewswire: "NetNewsWire",
   omnifocus4: "OmniFocus",
   finder: "Finder",
   reeder: "Reeder",

@@ -6,6 +6,7 @@ export const apps = {
   firefoxnight: ["^org\\.mozilla\\.nightly$"],
   finder: ["^com\\.apple\\.finder"],
   mail: ["^com\\.apple\\.mail"],
+  netnewswire: ["^com\\.ranchero\\.NetNewsWire-Evergreen$"],
   onep: ["^com\\.1password\\.1password"],
   kitty: ["^net\\.kovidgoyal\\.kitty"],
   reeder: ["^com\\.reederapp\\.5\\.macOS"],
