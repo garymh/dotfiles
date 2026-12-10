@@ -8,7 +8,5 @@ on run argv
 		set tabTitle to name of current tab of front window
 	end tell
 	
-	set itemTag to "to read"
-	
-	ofLib's addOfTask(tabURL, tabTitle, itemTag, openQuickEntry)
+	ofLib's addOfTask(tabTitle, tabURL, ofLib's urlTag(tabURL), openQuickEntry)
 end run

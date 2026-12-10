@@ -63,11 +63,7 @@ async function send() {
   }
   try {
     if (h.type === "template") {
-      const tpl = hs.fs
-        .read(h.path, 0, 999999)
-        .replace(/\$\{quickentry_open\}/g, "")
-        .replace(/\$\{quickentry_close\}/g, "")
-        .replace(/\$\{item\}/g, '');
+      const tpl = hs.fs.read(h.path, 0, 999999).replace(/\$\{app\}/g, appName);
       const r = await hs.osascript.applescript(tpl);
       if (!r.success) throw new Error(r.raw || 'osascript failed');
     } else {
