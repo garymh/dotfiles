@@ -31,6 +31,18 @@ const emojiRule = rule("emojis").manipulators([
   ),
 ]);
 
+const githubIssuesRule = rule("my fleet issues").manipulators([
+  map("i", [...hyperMods]).to$(
+    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghissues" in workflow "com.garys.stuff"\'',
+  ),
+]);
+
+const githubPRsRule = rule("my fleet PRs").manipulators([
+  map("p", [...hyperMods]).to$(
+    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghprs" in workflow "com.garys.stuff"\'',
+  ),
+]);
+
 const mouseTestRule = rule("mousetest?").manipulators([
   map("keypad_1").to("f15").condition(onDevice("mouse")),
 ]);
@@ -122,6 +134,8 @@ export default [
   clearNotificationsRule,
   copySafariURL,
   emojiRule,
+  githubIssuesRule,
+  githubPRsRule,
   mouseTestRule,
   mouseTest2Rule,
   launchAppLayer,
