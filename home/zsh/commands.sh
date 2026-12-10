@@ -91,6 +91,8 @@ alias -g btail="| bat --paging=never -l log"
 
 alias zdl='cd "$HOME/Downloads/"'
 alias zd="z dotfiles"
+alias zf="z fleet"
+alias zg="z fleet"
 alias relink="cd ~/code/dotfiles && ./install --only link"
 alias zh="cd ~"
 

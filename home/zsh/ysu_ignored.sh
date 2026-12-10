@@ -16,4 +16,7 @@ YSU_IGNORED_ALIASES=(
     vimf
     clea
     nvim
+    zd
+    zf
+    zg
 )
