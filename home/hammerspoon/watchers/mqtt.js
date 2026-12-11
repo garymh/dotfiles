@@ -4,20 +4,33 @@ const TOPIC = "minimon";
 
 // Created once the keychain lookup returns; publish() before then only records the value.
 let client = null;
-let lastPublished = null;
 
-function publishLatest() {
-  if (lastPublished == null) return;
-  client
-    .publish(TOPIC, lastPublished, { retain: true })
-    .catch((e) => console.log("[mqtt] " + e));
+// Latest payload per topic. On (re)connect only `minimon` is resent from here: the broker may have
+// restarted without its retained messages, and other topics republish fresh data through their
+// onConnect() handlers (shortcuts.js re-reads its folder) rather than a cached copy.
+const retained = new Map();
+const connectHandlers = [];
+
+function send(topic, payload) {
+  client.publish(topic, payload, { retain: true }).catch((e) => console.log("[mqtt] " + e));
 }
 
-// While the client is connecting or reconnecting, its "connected" listener publishes the value.
-function publish(value) {
-  lastPublished = value;
+function onConnected() {
+  if (retained.has(TOPIC)) send(TOPIC, retained.get(TOPIC));
+  connectHandlers.forEach((fn) => fn());
+}
+
+// Run `fn` on every (re)connect, including the first.
+function onConnect(fn) {
+  connectHandlers.push(fn);
+}
+
+// Sends now if connected. Otherwise the next connect resends `minimon` and runs the onConnect()
+// handlers, which republish everything else.
+function publish(topic, payload) {
+  retained.set(topic, payload);
   if (!client) return;
-  if (client.isConnected) publishLatest();
+  if (client.isConnected) send(topic, payload);
   else if (client.state === "disconnected") {
     // reconnectInterval doesn't retry a failed first connect(); the next publish() does.
     client.connect().catch((e) => console.log("[mqtt] " + e));
@@ -33,11 +46,11 @@ hs.task
       password: r.stdout.trim(),
       reconnectInterval: 5,
     });
-    client.on("connected", publishLatest);
+    client.on("connected", onConnected);
     client.on("disconnected", (reason) => {
       if (reason) console.log("[mqtt] connection lost: " + reason);
     });
-    if (lastPublished != null) publish(lastPublished);
+    client.connect().catch((e) => console.log("[mqtt] " + e));
   })
   .catch((e) => console.warn("[mqtt] keychain lookup failed: " + JSON.stringify(e)));
 
@@ -72,8 +85,8 @@ function minimonValue(app, override) {
 function dostuff(app, override, force) {
   const value = minimonValue(app, override);
   if (value == null) return;
-  if (!force && value === lastPublished) return;
-  publish(value);
+  if (!force && value === retained.get(TOPIC)) return;
+  publish(TOPIC, value);
 }
 
 // AXTitleChanged is the only way to see a title change while the app stays frontmost (Ghostty tab
@@ -184,3 +197,5 @@ hs.application.on("didActivate", onAppDidActivate);
 hs.application.runningApplications().forEach(watchAppTitles);
 
 hs.permissions.requestAccessibility();
+
+module.exports = { publish, onConnect };

@@ -106,7 +106,6 @@ cask 'suspicious-package'
 cask 'syntax-highlight'
 cask 'tableplus'
 cask 'the-unarchiver'
-cask 'tonisives/tap/ovim', trusted: true
 cask 'ungoogled-chromium'
 cask 'vlc'
 cask 'vorssaint'
