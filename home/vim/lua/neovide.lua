@@ -11,7 +11,22 @@ local change_scale_factor =
 vim.keymap.set({ "n", "i" }, "<D-=>", function() change_scale_factor(1.25) end)
 vim.keymap.set({ "n", "i" }, "<D-->", function() change_scale_factor(1 / 1.25) end)
 
-vim.o.guifont                                = "SF Mono:h20"
+-- Ghostty's font-family list (repeats are fallbacks, "" resets) → Neovide's comma-separated guifont
+local function ghostty_fonts()
+  local path = vim.fn.expand("~/.config/ghostty/config")
+  if vim.fn.filereadable(path) == 0 then return nil end
+  local fonts = {}
+  for _, line in ipairs(vim.fn.readfile(path)) do
+    local name = line:match("^%s*font%-family%s*=%s*(.-)%s*$")
+    if name then
+      name = name:gsub('^"(.*)"$', "%1")
+      if name == "" then fonts = {} else fonts[#fonts + 1] = name end
+    end
+  end
+  return #fonts > 0 and table.concat(fonts, ",") or nil
+end
+
+vim.o.guifont                                = (ghostty_fonts() or "SF Mono") .. ":h20"
 vim.opt.number                               = false
 vim.opt.relativenumber                       = false
 
