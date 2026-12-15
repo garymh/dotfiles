@@ -90,3 +90,5 @@ Gemfile.local.lock
 cover.cov
 .claude
 sandboxes
+
+.ua
