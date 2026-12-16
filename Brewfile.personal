@@ -1,6 +1,6 @@
 # Personal machine: shared Brewfile plus personal-only packages.
 # realpath: brew reads this through the ~/.Brewfile symlink.
-instance_eval(File.read(File.join(__dir__, 'Brewfile')))
+instance_eval(File.read(File.join(File.dirname(File.realpath(__FILE__)), 'Brewfile')))
 
 tap 'osx-cross/arm', trusted: true
 tap 'osx-cross/avr', trusted: true

@@ -1,9 +1,18 @@
 # Work machine: shared Brewfile plus work-only packages.
 # realpath: brew reads this through the ~/.Brewfile symlink.
-instance_eval(File.read(File.join(__dir__, 'Brewfile')))
+instance_eval(File.read(File.join(File.dirname(File.realpath(__FILE__)), 'Brewfile')))
 
-cask 'swiftbar'
-cask 'docker'
+brew 'bat'
+brew 'hunk'
+brew 'llvm'
 brew 'nvm'
+brew 'rust'
+brew 'typescript'
 brew 'yarn'
-brew 'ngrok'
+
+cask 'android-studio'
+cask 'claude-code'
+cask 'docker-desktop'
+cask 'ngrok'
+cask 'swiftbar'
+cask 'utm'

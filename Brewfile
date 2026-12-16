@@ -43,7 +43,7 @@ brew 'mas'
 brew 'mole'
 brew 'mosh'
 brew 'noti'
-brew 'oven-sh/bun/bun', trusted: true
+brew 'bun'
 brew 'pandoc'
 brew 'pillow'
 brew 'pinentry-mac'
