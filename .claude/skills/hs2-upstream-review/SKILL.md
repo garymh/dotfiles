@@ -68,7 +68,7 @@ printf 'hs.activeObjects().map(o => o.toString()).join(" | ")\nString(hs.ax)\n' 
   --predicate 'subsystem == "net.tenshu.Hammerspoon-2" && (messageType == error || messageType == fault)'
 ```
 
-`activeObjects` should list the camera, the `karabiner_cli` task, the MQTT client (`connected` once it has published), the F20 hotkey (`keyCode 90, modifiers 0`) and the `send_user_command` socket (`<HSUnixDatagramSocket: bound, …/user_command_receiver.sock>`, from `karabiner-commands.js`; Hyper+O depends on it). AX watchers are module-owned and don't appear there; `String(hs.ax)` counts them (`vim-lists.js` holds 5 per running app in its `APPS` table — Mail, NetNewsWire — `watchers/mqtt.js` 1 per watched Ghostty) — record the count before installing and compare after. Restart with `launchctl kickstart -k gui/$(id -u)/com.user.hammerspoon2`, never `hs.reload()` (double instance, §5 of the notes). Two processes → `kill` the one not owned by the agent, then kickstart.
+`activeObjects` should list the camera, the `karabiner_cli` task, the MQTT client (`connected` once it has published), the F20 hotkey (`keyCode 90, modifiers 0`) and the `send_user_command` socket (`<HSUnixDatagramSocket: bound, …/user_command_receiver.sock>`, from `karabiner-commands.js`; Hyper+O depends on it). AX watchers are module-owned and don't appear there; `String(hs.ax)` counts them (`vim-lists.js` holds 5 per running app in its `APPS` table — currently just Mail — `watchers/mqtt.js` 1 per watched Ghostty) — record the count before installing and compare after. Restart with `launchctl kickstart -k gui/$(id -u)/com.user.hammerspoon2`, never `hs.reload()` (double instance, §5 of the notes). Two processes → `kill` the one not owned by the agent, then kickstart.
 
 ## 4. Live-verify
 
