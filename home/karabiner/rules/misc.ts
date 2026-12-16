@@ -7,6 +7,7 @@ import {
   toApp,
   toSetVar,
 } from "karabiner.ts";
+import { execFileSync } from "node:child_process";
 
 import { inApp } from "../apps.ts";
 import { onDevice } from "../devices.ts";
@@ -51,6 +52,10 @@ const mouseTest2Rule = rule("mousetest?2").manipulators([
   map("keypad_2").to("f15", "left_shift").condition(onDevice("mouse")),
 ]);
 
+// Each Mac builds its own karabiner.json, so pick per-machine apps at build time.
+// Mac17,8 = the 16" MacBook Pro (the 14" has a different model identifier).
+const on16Inch = execFileSync("sysctl", ["-n", "hw.model"], { encoding: "utf8" }).trim() === "Mac17,8";
+
 // Hold both shifts, then tap a letter to open an app. duoLayer() rejects modifier keys, so the
 // layer variable is set by hand.
 const launchAppLayer = rule("double shift → launch apps").manipulators([
@@ -70,7 +75,7 @@ const launchAppLayer = rule("double shift → launch apps").manipulators([
   map("c").to(toApp("Discord"))
     .condition(ifVar("launch-app", 1)),
 
-  map("d").to(toApp("Firefox Developer Edition"))
+  map("d").to(toApp(on16Inch ? "Google Chrome" : "Firefox Developer Edition"))
     .condition(ifVar("launch-app", 1)),
 
   map("e").to(toApp("Mail"))
@@ -94,7 +99,7 @@ const launchAppLayer = rule("double shift → launch apps").manipulators([
   map("r").to(toApp("Reeder"))
     .condition(ifVar("launch-app", 1)),
 
-  map("s").to(toApp("Safari"))
+  map("s").to(toApp(on16Inch ? "Firefox" : "Safari"))
     .condition(ifVar("launch-app", 1)),
 
   map("v").to(toApp("Neovide"))
