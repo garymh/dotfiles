@@ -227,39 +227,27 @@ cask 'font-sudo'
 cask 'font-tamzen'
 cask 'font-twilio-sans-mono'
 
-mas '1Password for Safari', id: 1_569_813_296
 mas 'ABDiff', id: 6_757_188_997
 mas 'Actions', id: 1_586_435_171
 mas 'ColorSlurp', id: 1_287_239_339
-mas 'Dark Reader for Safari', id: 1_438_243_180
 mas 'Data Jar', id: 1_453_273_600
 mas 'Dato', id: 1_470_584_107
-mas 'DeArrow', id: 6_451_469_297
-mas 'Hush', id: 1_544_743_900
-mas 'Instapaper', id: 288_545_208
-mas 'JSON Peep', id: 1_458_969_831
 mas 'Keynote', id: 361_285_480
 mas 'Link Unshortener', id: 1_506_953_658
 mas 'Numbers', id: 361_304_891
-mas 'Obsidian Web Clipper', id: 6_720_708_363
 mas 'OpenIn', id: 1_643_649_331
 mas 'Pages', id: 361_309_726
-mas 'PiPifier', id: 1_160_374_471
 mas 'SQLPro for SQLite', id: 586_001_240
 mas 'Shareful', id: 1_522_267_256
 mas 'SingleFile', id: 6_444_322_545
 mas 'Speedtest', id: 1_153_157_709
-mas 'SponsorBlock', id: 1_573_461_917
 mas 'StopTheMadness Pro', id: 6_471_380_298
-mas 'StopTheScript', id: 1_588_394_487
 mas 'Supernote Partner', id: 1_494_992_020
 mas 'TestFlight', id: 899_247_664
 mas 'URL Linker', id: 1_289_119_450
 mas 'UTC Time', id: 1_538_245_904
-mas 'UnTrap', id: 1_637_438_059
 mas 'WattBar', id: 6_757_991_474
 mas 'Xcode', id: 497_799_835
-mas 'uBlock Origin Lite', id: 6_745_342_698
 
 cargo 'pay-respects'
 

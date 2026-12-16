@@ -1,6 +1,6 @@
 # Personal machine: shared Brewfile plus personal-only packages.
 # realpath: brew reads this through the ~/.Brewfile symlink.
-instance_eval(File.read(File.join(File.dirname(File.realpath(__FILE__)), 'Brewfile')))
+instance_eval(File.read(File.join(__dir__, 'Brewfile')))
 
 tap 'osx-cross/arm', trusted: true
 tap 'osx-cross/avr', trusted: true
@@ -32,13 +32,25 @@ cask 'superduper'
 cask 'telegram-desktop'
 go 'github.com/betterdiscord/cli'
 
+mas '1Password for Safari', id: 1_569_813_296
 mas 'Aeronaut', id: 6_670_275_450
 mas 'Blankie', id: 6_740_096_581
 mas 'Brother P-touch Editor', id: 1_453_365_242
+mas 'Dark Reader for Safari', id: 1_438_243_180
+mas 'DeArrow', id: 6_451_469_297
 mas 'Home Assistant', id: 1_099_568_401
+mas 'Hush', id: 1_544_743_900
+mas 'Instapaper', id: 288_545_208
 mas 'Itsyhome', id: 6_758_070_650
+mas 'JSON Peep', id: 1_458_969_831
+mas 'Obsidian Web Clipper', id: 6_720_708_363
+mas 'PiPifier', id: 1_160_374_471
 mas 'Pixelmator Pro', id: 1_289_583_905
 mas 'Reeder', id: 1_529_448_980
 mas 'Silicio', id: 933_627_574
 mas 'Sink It', id: 6_449_873_635
+mas 'SponsorBlock', id: 1_573_461_917
+mas 'StopTheScript', id: 1_588_394_487
+mas 'UnTrap', id: 1_637_438_059
 mas 'Windows App', id: 1_295_203_466
+mas 'uBlock Origin Lite', id: 6_745_342_698
