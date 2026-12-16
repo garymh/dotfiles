@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+
+# fleet-dev: start/stop the local Fleet dev environment (Docker services,
+# webpack watch, fleet serve with Android MDM direct-to-Google, ngrok).
+# usage: fleet-dev start|stop|restart|status|logs [webpack|serve|ngrok]
+# config: ~/.config/fleet/{android-dev-credentials.json,server-private-key,ngrok-domain}
+
+set -euo pipefail
+
+FLEET_DIR=${FLEET_DIR:-$HOME/code/fleet}
+CONF=$HOME/.config/fleet
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/fleet-dev
+PROCS=(webpack serve ngrok)
+
+die() { echo "fleet-dev: $*" >&2; exit 1; }
+pid_of() { cat "$STATE/$1.pid" 2>/dev/null || true; }
+cmd_of() { case $1 in webpack) echo "webpack --watch" ;; serve) echo "build/fleet serve" ;; ngrok) echo "ngrok http" ;; esac; }
+# Pidfiles outlive reboots/crashes; match the command line so a reused PID counts as stale.
+alive() {
+	local pid; pid=$(pid_of "$1")
+	[[ -n $pid ]] && ps -ww -o command= -p "$pid" 2>/dev/null | grep -qF "$(cmd_of "$1")" && return 0
+	rm -f "$STATE/$1.pid"
+	return 1
+}
+
+wait_for() { # wait_for <seconds> <description> <cmd...>
+	local secs=$1 what=$2; shift 2
+	for ((i = 0; i < secs; i++)); do
+		"$@" >/dev/null 2>&1 && return 0
+		sleep 1
+	done
+	die "timed out waiting for $what"
+}
+
+# Each process gets its own process group (set -m) so stop kills its children too.
+launch() { # launch <name> <cmd...>
+	local name=$1; shift
+	if alive "$name"; then echo "  $name already running"; return; fi
+	set -m
+	nohup "$@" >"$STATE/$name.log" 2>&1 &
+	echo $! >"$STATE/$name.pid"
+	set +m
+	echo "  $name started (log: $STATE/$name.log)"
+}
+
+start() {
+	for f in android-dev-credentials.json server-private-key ngrok-domain; do
+		[[ -s $CONF/$f ]] || die "missing $CONF/$f"
+	done
+	[[ $(node -v) == v24.* ]] || die "need Node 24 (have $(node -v)); run: nvm use 24.10.0"
+	mkdir -p "$STATE"
+	cd "$FLEET_DIR"
+
+	if ! docker info >/dev/null 2>&1; then
+		echo "Starting Docker Desktop..."
+		open -a Docker
+		wait_for 120 "Docker daemon" docker info
+	fi
+	echo "Starting Docker services..."
+	docker compose up -d
+	wait_for 60 "MySQL" docker compose exec -T mysql mysqladmin ping -h127.0.0.1 -uroot -ptoor --silent
+
+	# serve --dev needs debug bindata (reads assets from disk); `make generate` replaces it.
+	if [[ ! -f assets/bundle.js ]] || ! grep -q "\"$FLEET_DIR/frontend/templates" server/bindata/generated.go 2>/dev/null; then
+		echo "Generating dev frontend bundle (first run)..."
+		yarn generate:osquery-sql-parser
+		NODE_ENV=development yarn run webpack
+		go run github.com/kevinburke/go-bindata/go-bindata -debug -pkg=bindata -tags full \
+			-o=server/bindata/generated.go frontend/templates/ assets/... server/mail/templates
+	fi
+
+	echo "Building fleet..."
+	make build
+	./build/fleet prepare db --dev --no-prompt
+
+	echo "Starting processes..."
+	launch webpack env NODE_ENV=development yarn run webpack --watch
+	FLEET_DEV_ANDROID_GOOGLE_CLIENT=1 \
+		FLEET_DEV_ANDROID_GOOGLE_SERVICE_CREDENTIALS="$(cat "$CONF/android-dev-credentials.json")" \
+		FLEET_SERVER_PRIVATE_KEY="$(tr -d '\n' <"$CONF/server-private-key")" \
+		launch serve ./build/fleet serve --dev --dev_license
+	wait_for 60 "fleet serve (see $STATE/serve.log)" curl -fsk https://localhost:8080/healthz
+	launch ngrok ngrok http https://localhost:8080 --url="$(tr -d '\n' <"$CONF/ngrok-domain")" --log=stdout
+	wait_for 30 "ngrok tunnel (see $STATE/ngrok.log)" grep -q "started tunnel" "$STATE/ngrok.log"
+	status
+}
+
+stop() {
+	for name in "${PROCS[@]}"; do
+		if alive "$name"; then
+			kill -TERM -- "-$(pid_of "$name")" 2>/dev/null || kill -TERM "$(pid_of "$name")"
+			echo "  $name stopped"
+		fi
+		rm -f "$STATE/$name.pid"
+	done
+	if docker info >/dev/null 2>&1; then
+		(cd "$FLEET_DIR" && docker compose stop)
+	fi
+}
+
+status() {
+	for name in "${PROCS[@]}"; do
+		if alive "$name"; then echo "  $name: running (pid $(pid_of "$name"))"; else echo "  $name: stopped"; fi
+	done
+	if docker info >/dev/null 2>&1; then
+		(cd "$FLEET_DIR" && docker compose ps --format '{{.Service}}: {{.State}}' | sed 's/^/  /')
+	else
+		echo "  docker: not running"
+	fi
+	echo "  local:  https://localhost:8080"
+	[[ -s $CONF/ngrok-domain ]] && echo "  public: https://$(tr -d '\n' <"$CONF/ngrok-domain")"
+	return 0
+}
+
+case ${1:-} in
+start) start ;;
+stop) stop ;;
+restart) stop; start ;;
+status) status ;;
+logs) tail -f "$STATE/${2:-serve}.log" ;;
+*) die "usage: fleet-dev start|stop|restart|status|logs [webpack|serve|ngrok]" ;;
+esac
