@@ -6,8 +6,6 @@
 const APPS = [
   // Viewer windows are Mail.messageViewer.window.<n>; compose windows get generic AppKit ids.
   { bundleID: "com.apple.mail", variable: "mail_viewer", window: "Mail.messageViewer.window" },
-  // Settings and dialogs are other windows; the sidebar rename editor is a text field.
-  { bundleID: "com.ranchero.NetNewsWire-Evergreen", variable: "netnewswire_viewer", window: "mainWindow" },
 ];
 const TEXT_ROLES = new Set(["AXTextField", "AXTextArea", "AXComboBox"]);
 // Karabiner-Elements 17 moved the CLI into the app bundle (was .../org.pqrs/Karabiner-Elements/bin).
@@ -95,7 +93,7 @@ function evaluate() {
 }
 
 // Mail has no key that leaves its search field, so the Karabiner escape rule also sends F20 and
-// this focuses the window's first AXTable (Mail's message list, NetNewsWire's timeline). The walk
+// this focuses the window's first AXTable (Mail's message list). The walk
 // skips the roles with expensive subtrees; it reaches Mail's list in ~30 elements.
 const LEAF_ROLES = new Set([
   "AXTable",
