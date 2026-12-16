@@ -65,8 +65,11 @@
     home/zsh/private:
       path: ~/iCloud/Internal/private
       if: "[ `uname` = Darwin ]"
-    ~/.ssh:
-      path: home/zsh/private/ssh/
+    # Real local dir: macOS 27.3's sandboxed ssh-agent can't open its socket dir (~/.ssh/agent) inside iCloud.
+    ~/.ssh/:
+      path: home/zsh/private/ssh/*
+      glob: true
+      exclude: [home/zsh/private/ssh/agent]
       if: "[ `uname` = Darwin ]"
     ~/.gnupg:
       path: home/zsh/private/gnupg/
