@@ -98,11 +98,6 @@ alias zh="cd ~"
 
 alias bundle-id="mdls -name kMDItemCFBundleIdentifier -r" # macOS bundle ID, not Ruby
 
-function fix_key_permissions() { # after reinstalling macOS
-    chmod 600 ~/.ssh/id_ed25519
-    chmod 600 ~/.ssh/id_ed25519.pub
-}
-
 function unquarantine() { xattr -d com.apple.quarantine "$@"; }
 function unquarantine_app() { unquarantine "/Applications/$*"; }
 
