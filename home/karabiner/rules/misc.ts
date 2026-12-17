@@ -34,13 +34,13 @@ const emojiRule = rule("emojis").manipulators([
 
 const githubIssuesRule = rule("my fleet issues").manipulators([
   map("i", [...hyperMods]).to$(
-    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghissues" in workflow "com.garys.stuff"\'',
+    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghissues" in workflow "com.garys.fleet"\'',
   ),
 ]);
 
 const githubPRsRule = rule("my fleet PRs").manipulators([
   map("p", [...hyperMods]).to$(
-    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghprs" in workflow "com.garys.stuff"\'',
+    'osascript -e \'tell application id "com.runningwithcrayons.Alfred" to run trigger "ghprs" in workflow "com.garys.fleet"\'',
   ),
 ]);
 
