@@ -9,7 +9,7 @@ Guidance for AI coding agents working with this dotfiles repository.
 DOTFILES_PROFILE=work ./install  # First run on the work Mac; later bare runs keep the profile
 ```
 
-`install` is a thin bash wrapper around [Dotbot](https://github.com/anishathalye/dotbot). It syncs/updates the `dotbot` submodule, resolves the machine profile (`$DOTFILES_PROFILE`, else the suffix of the existing `~/.Brewfile` link, else `personal`; it exits if `Brewfile.<profile>` doesn't exist), caches sudo up front (`sudo -v` plus a 60s keepalive loop, so the `shell:` steps never prompt mid-run), then runs `dotbot/bin/dotbot -d . -c install.conf.yaml "$@"` with `DOTFILES_PROFILE` exported — extra arguments are forwarded (e.g. `./install --only=link`).
+`install` is a thin bash wrapper around [Dotbot](https://github.com/anishathalye/dotbot). It syncs/updates the `dotbot` submodule, resolves the machine profile (`$DOTFILES_PROFILE`, else the suffix of the existing `~/.Brewfile` link, else `personal`; it exits if `Brewfile.<profile>` doesn't exist), exits while `~/.ssh` is still the old symlink into iCloud (linking `~/.ssh/*` through it would make dotbot's backup step rename the real keys), caches sudo up front (`sudo -v` plus a 60s keepalive loop, so the `shell:` steps never prompt mid-run), then runs `dotbot/bin/dotbot -d . -c install.conf.yaml "$@"` with `DOTFILES_PROFILE` exported — extra arguments are forwarded (e.g. `./install --only=link`).
 
 `install.conf.yaml` is the single source of truth for what lands where:
 

@@ -22,12 +22,19 @@ if [[ ! -f "Brewfile.${DOTFILES_PROFILE}" ]]; then
   exit 1
 fi
 
+# With the old ~/.ssh -> iCloud symlink, dotbot's backup step renames the real keys in iCloud.
+if [[ -L ~/.ssh ]]; then
+  echo "~/.ssh is a symlink; replace it first: unlink ~/.ssh && mkdir -m 700 ~/.ssh" >&2
+  exit 1
+fi
+
 # Cache sudo credentials upfront and keep the session alive for the whole
 # run so dotbot and any nested sudo calls share one authorization.
 # ponytail: 60s refresh loop, bump interval if sudoers timestamp_timeout < 60
 sudo -v 2>/dev/null || true
 while true; do sudo -n true 2>/dev/null; sleep 60; done &
 SUDO_KEEPALIVE_PID=$!
-trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null' EXIT
+# The loop is already gone when sudo wasn't cached (set -e ends it on the first failed sudo -n).
+trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
 "${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${CONFIG}" "${@}"
